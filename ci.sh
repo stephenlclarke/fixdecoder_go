@@ -222,8 +222,10 @@ function integration_tests() {
   return 0
 }
 
+# Scan the exact checked-out commit without putting its token in process arguments.
 function code_scan() {
   local sonar_token
+  local sonar_version
 
   if [[ "${code_scan:-false}" == true ]]; then
     return
@@ -237,17 +239,19 @@ function code_scan() {
     return
   fi
 
+  sonar_version=$(git rev-parse HEAD)
   if command -v sonar-scanner >/dev/null 2>&1; then
     log_message ">> Using local sonar-scanner"
-    sonar-scanner -Dsonar.token="${sonar_token}" "$@"
+    SONAR_TOKEN="${sonar_token}" sonar-scanner -Dsonar.projectVersion="${sonar_version}" -Dsonar.qualitygate.wait=true "$@"
   else
     log_message ">> Local sonar-scanner not found, falling back to Docker image with bundled Java"
-    docker run --rm \
-      -e SONAR_TOKEN="${sonar_token}" \
+    SONAR_TOKEN="${sonar_token}" docker run --rm \
+      -e SONAR_TOKEN \
       -e SONAR_SCANNER_SKIP_JRE_PROVISIONING=true \
       -v "$(pwd):/usr/src" \
       sonarsource/sonar-scanner-cli \
-      -Dsonar.token="${sonar_token}" \
+      -Dsonar.projectVersion="${sonar_version}" \
+      -Dsonar.qualitygate.wait=true \
       "$@"
   fi
 
