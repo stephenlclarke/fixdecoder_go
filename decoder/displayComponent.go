@@ -72,7 +72,7 @@ func printTrailer(schema SchemaTree, msg MessageNode, includeTrailer, verbose, c
 	}
 }
 
-func DisplayComponent(schema SchemaTree, msg MessageNode, comp ComponentNode, verbose bool, columnOutput bool, indent int) {
+func DisplayComponent(schema SchemaTree, msg MessageNode, comp ComponentNode, verbose, columnOutput bool, indent int) {
 	renderComponent(schema, msg, comp, verbose, columnOutput, indent, indent+nestIndent)
 }
 
@@ -81,10 +81,8 @@ func renderComponent(
 	schema SchemaTree,
 	msg MessageNode,
 	comp ComponentNode,
-	verbose bool,
-	columnOutput bool,
-	headerIndent int,
-	fieldIndent int,
+	verbose, columnOutput bool,
+	headerIndent, fieldIndent int,
 ) {
 	printIndent(headerIndent)
 	fmt.Printf("Component: %s\n", comp.Name)
@@ -96,8 +94,7 @@ func renderContainerEntries(
 	schema SchemaTree,
 	msg MessageNode,
 	entries []ContainerNode,
-	verbose bool,
-	columnOutput bool,
+	verbose, columnOutput bool,
 	fieldIndent int,
 ) {
 	for _, entry := range entries {
@@ -114,7 +111,7 @@ func renderContainerEntries(
 }
 
 // renderField prints a field plus optional enum detail using the shared indent rules.
-func renderField(field FieldNode, msg MessageNode, verbose bool, columnOutput bool, indent int) {
+func renderField(field FieldNode, msg MessageNode, verbose, columnOutput bool, indent int) {
 	printField(field, indent)
 	if verbose {
 		printEnums(field, msg, columnOutput, indent+2)
@@ -161,7 +158,7 @@ func printEnums(f FieldNode, msg MessageNode, columnOutput bool, indent int) {
 }
 
 // printAlignedEnum prints an enum value using the shared dynamic-width enum layout.
-func printAlignedEnum(value Value, indent int, enumWidth int) {
+func printAlignedEnum(value Value, indent, enumWidth int) {
 	printIndent(indent + 4)
 	fmt.Println(tagEnumText(value, enumWidth))
 }

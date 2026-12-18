@@ -68,7 +68,7 @@ func printTagEnums(values []Value, indent int) {
 }
 
 // printTagEnum prints one enum value using decoded-message value/enum colours.
-func printTagEnum(value Value, indent int, enumWidth int) {
+func printTagEnum(value Value, indent, enumWidth int) {
 	printIndent(indent)
 	fmt.Println(colourTagEnumText(value, enumWidth))
 }

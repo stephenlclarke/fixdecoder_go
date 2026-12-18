@@ -104,7 +104,7 @@ func componentHeaderIndent(fieldIndent int) int {
 	return fieldIndent - entryFieldIndent
 }
 
-func printEnum(enum string, description string, indent int) {
+func printEnum(enum, description string, indent int) {
 	printIndent(indent + 4)
 	fmt.Printf("%s : %s\n", enum, description)
 }
