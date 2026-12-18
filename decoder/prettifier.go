@@ -76,12 +76,12 @@ func prettifyWithDictionaryLoader(msg string, loader func(string) *FixTagLookup)
 	return sb.String()
 }
 
-func PrettifyFiles(paths []string, out io.Writer, errOut io.Writer) int {
+func PrettifyFiles(paths []string, out, errOut io.Writer) int {
 	return PrettifyFilesWithDictionaryLoader(paths, out, errOut, nil)
 }
 
 // PrettifyFilesWithDictionaryLoader lets callers override dictionary selection.
-func PrettifyFilesWithDictionaryLoader(paths []string, out io.Writer, errOut io.Writer, loader func(string) *FixTagLookup) int {
+func PrettifyFilesWithDictionaryLoader(paths []string, out, errOut io.Writer, loader func(string) *FixTagLookup) int {
 	hadError := false
 
 	// 1) If no paths at all, default to stdin (unchanged behaviour)

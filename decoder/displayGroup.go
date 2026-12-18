@@ -18,12 +18,12 @@ import (
 )
 
 // displayGroup displays a GroupNode with its count field and ordered children.
-func DisplayGroup(schema SchemaTree, g GroupNode, verbose bool, columnOutput bool, indent int) {
+func DisplayGroup(schema SchemaTree, g GroupNode, verbose, columnOutput bool, indent int) {
 	renderGroup(schema, MessageNode{}, g, verbose, columnOutput, indent)
 }
 
 // renderGroup keeps the No* count tag at the current indent and nests only group members.
-func renderGroup(schema SchemaTree, msg MessageNode, g GroupNode, verbose bool, columnOutput bool, indent int) {
+func renderGroup(schema SchemaTree, msg MessageNode, g GroupNode, verbose, columnOutput bool, indent int) {
 	if field, ok := schema.Fields[g.Name]; ok {
 		renderField(
 			FieldNode{Ref: FieldRef{Name: g.Name, Required: g.Required}, Field: field},
