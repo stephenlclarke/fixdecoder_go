@@ -3,6 +3,9 @@
 
 ---
 
+[![Platform: macOS ARM64](https://img.shields.io/badge/apple-macOS%20ARM64-lightgrey?logo=apple&logoColor=white)](#build-it)
+[![Platform: Windows x86-64](https://img.shields.io/badge/windows-x86--64-lightgrey?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOSAxOSI%2BPHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0wIDBoOXY5SDB6bTEwIDBoOXY5aC05ek0wIDEwaDl2OUgwem0xMCAwaDl2OWgtOXoiLz48L3N2Zz4%3D)](#build-it)
+[![Platform: Linux x86-64 · ARM64](https://img.shields.io/badge/linux-x86--64%20%C2%B7%20ARM64-lightgrey?logo=linux)](#build-it)
 [![CI](https://github.com/stephenlclarke/fixdecoder_go/actions/workflows/ci.yml/badge.svg)](https://github.com/stephenlclarke/fixdecoder_go/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_fixdecoder_go&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_fixdecoder_go)
 [![Bugs](https://sonarcloud.io/api/project_badges/measure?project=stephenlclarke_fixdecoder_go&metric=bugs)](https://sonarcloud.io/summary/new_code?id=stephenlclarke_fixdecoder_go)
